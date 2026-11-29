@@ -467,9 +467,9 @@ footer{border-top:1px solid var(--ink-3);padding-top:52px;overflow:hidden}
         <h1 id="h1" data-words>See it before it hits the <em>shelf.</em></h1>
         <div class="hero-side">
           <p class="lede" data-vh style="--d:820ms">Every new whiskey, tequila, wine and canned cocktail sold across state lines needs a federal label approval first. BevAlc Intel reads every one, every morning, and tells you which ones matter.</p>
-          <form class="signup" id="heroForm" name="weekly" method="POST" data-netlify="true" netlify-honeypot="company_site" data-vh style="--d:960ms" novalidate>
+          <form class="signup" id="heroForm" name="weekly" data-vh style="--d:960ms" novalidate>
             <label class="sr" for="heroEmail">Email address</label>
-            <input type="hidden" name="form-name" value="weekly"><p hidden><label>Leave blank <input name="company_site"></label></p>
+            <p hidden><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
           <input id="heroEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
             <button class="btn btn-brass" type="submit">Get the Weekly</button>
           </form>
@@ -614,9 +614,9 @@ footer{border-top:1px solid var(--ink-3);padding-top:52px;overflow:hidden}
           <li><svg width="16" height="16" style="color:var(--brass)"><use href="#i-check"/></svg>Limited releases spotted at the label stage</li>
           <li><svg width="16" height="16" style="color:var(--brass)"><use href="#i-check"/></svg>One number from the data, with what it means</li>
         </ul>
-        <form class="signup" id="weeklyForm" name="weekly-main" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate style="width:100%;max-width:500px">
+        <form class="signup" id="weeklyForm" name="weekly-main" novalidate style="width:100%;max-width:500px">
           <label class="sr" for="weeklyEmail">Email address</label>
-          <input type="hidden" name="form-name" value="weekly-main"><p hidden><label>Leave blank <input name="company_site"></label></p>
+          <p hidden><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
           <input id="weeklyEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
           <button class="btn btn-brass" type="submit">Subscribe free</button>
         </form>
@@ -676,8 +676,8 @@ footer{border-top:1px solid var(--ink-3);padding-top:52px;overflow:hidden}
             <li><svg width="12" height="12" style="color:var(--brass)"><use href="#i-check"/></svg>Full Radar archive since 2006</li>
             <li><svg width="12" height="12" style="color:var(--brass)"><use href="#i-check"/></svg>CSV export of everything</li>
           </ul>
-          <form class="signup" id="proForm" name="pro-sample" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate>
-            <input type="hidden" name="form-name" value="pro-sample"><p hidden><label>Leave blank <input name="company_site"></label></p>
+          <form class="signup" id="proForm" name="pro-sample" novalidate>
+            <p hidden><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
             <label class="sr" for="proEmail">Work email</label>
             <input id="proEmail" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
             <button class="btn btn-brass" type="submit">Get a free sample</button>
@@ -721,9 +721,9 @@ footer{border-top:1px solid var(--ink-3);padding-top:52px;overflow:hidden}
     <div class="wrap cta-box">
       <h2 id="ctaH">Know what's next <em>first.</em></h2>
       <div style="display:grid;gap:12px">
-        <form class="signup" id="ctaForm" name="weekly-footer" method="POST" data-netlify="true" netlify-honeypot="company_site" novalidate>
+        <form class="signup" id="ctaForm" name="weekly-footer" novalidate>
           <label class="sr" for="ctaEmail">Email address</label>
-          <input type="hidden" name="form-name" value="weekly-footer"><p hidden><label>Leave blank <input name="company_site"></label></p>
+          <p hidden><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
           <input id="ctaEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
           <button class="btn btn-brass" type="submit">Get the Weekly</button>
         </form>
@@ -928,15 +928,16 @@ if (P.length) {
   renderP();
 } else { $('#permits').hidden = true; }
 
-/* ---------- Forms (Netlify Forms) ---------- */
+/* ---------- Forms (Cloudflare Pages Function: /api/signup) ---------- */
 [['heroForm', 'heroEmail', 'heroMsg', 'weekly'], ['weeklyForm', 'weeklyEmail', 'weeklyMsg', 'weekly'], ['ctaForm', 'ctaEmail', 'ctaMsg', 'weekly'], ['proForm', 'proEmail', 'proMsg', 'pro']].forEach(([f, i, m, kind]) => {
   const form = $('#' + f); if (!form) return;
   form.addEventListener('submit', e => {
     e.preventDefault(); const v = $('#' + i).value.trim(), msg = $('#' + m);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.className = 'fine form-msg err'; msg.textContent = 'That email looks incomplete. Try name@example.com.'; return; }
     const btn = form.querySelector('button'); btn.disabled = true;
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(r => { if (!r.ok) throw new Error(r.status); msg.className = 'fine form-msg ok'; msg.textContent = kind === 'pro' ? `Thanks. We'll send a sample to ${v}.` : `You're in. The next issue goes to ${v}.`; form.reset(); })
+    fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, source: form.getAttribute('name'), company_url: form.querySelector('[name=company_url]').value }) })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.ok) throw new Error(r.status); }))
+      .then(() => { msg.className = 'fine form-msg ok'; msg.textContent = kind === 'pro' ? `Thanks. We'll send a sample to ${v}.` : `You're in. The next issue goes to ${v}.`; form.reset(); })
       .catch(() => { msg.className = 'fine form-msg err'; msg.textContent = "That didn't go through. Please try again in a minute."; })
       .finally(() => { btn.disabled = false; });
   });
