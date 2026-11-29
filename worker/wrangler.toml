@@ -7,16 +7,9 @@ binding = "DB"
 database_name = "bevalc-colas"
 database_id = "377c1210-aca8-43a8-b575-7fc2f7e31616"
 
-# R2 bucket for SEC filings
-[[r2_buckets]]
-binding = "SEC_FILINGS"
-bucket_name = "bevalc-sec-filings"
-preview_bucket_name = "bevalc-sec-filings-preview"
+# R2 removed 2026-11-28 (owner: no R2). Was: SEC_FILINGS -> bevalc-sec-filings
 
-# R2 bucket for label images and reports
-[[r2_buckets]]
-binding = "REPORTS_BUCKET"
-bucket_name = "bevalc-reports"
+# R2 removed 2026-11-28. Was: REPORTS_BUCKET -> bevalc-reports
 
 # Vectorize index for SEC filing embeddings
 [[vectorize]]

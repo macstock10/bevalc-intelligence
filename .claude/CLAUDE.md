@@ -4,7 +4,14 @@ This file provides guidance to Claude Code when working with this repository.
 
 ---
 
-## Current State (March 2026)
+## Current State (November 2026)
+
+- **bevalcintel.com** is one static page (the former Preshelf design, branded BevAlc Intel) in `web/`, hosted on **Cloudflare Pages** (project `bevalc-intelligence`, output dir `web`). Netlify is no longer used.
+- Signups (Weekly + Pro sample) go to `functions/api/signup.js` -> KV binding `LEADS` (namespace `bevalc-signups`). `web/_routes.json` limits the Function to `/api/*`, so page views are free static requests.
+- **$0 rule (owner):** no paid Cloudflare plans. Account is on Workers Free; R2 Paid cancelled (ends 2026-12-01). **Do not use R2.** The R2 workflows (post-scrape images/OCR/enrichment, weekly report) were deleted and R2 bindings removed from `worker/wrangler.toml`.
+- Page data is a static snapshot (through 2026-10-31). Nothing sends the Weekly yet.
+
+## Earlier State (March 2026)
 
 **Status: Cost reduction mode.** No customers. Pivoting distribution model.
 
