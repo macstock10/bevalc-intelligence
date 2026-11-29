@@ -1,7 +1,0 @@
-# Test artifacts
-screenshots/
-videos/
-
-# Playwright
-playwright-report/
-test-results/

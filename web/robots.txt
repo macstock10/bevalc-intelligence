@@ -1,13 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /company/
-Disallow: /brand/
-Disallow: /cola/
-Disallow: /compare/
-Disallow: /best/
-Disallow: /locations/
-Disallow: /glossary/
-Disallow: /category/
-Disallow: /api/
 
 Sitemap: https://bevalcintel.com/sitemap.xml

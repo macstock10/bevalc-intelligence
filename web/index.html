@@ -928,7 +928,7 @@ if (P.length) {
   renderP();
 } else { $('#permits').hidden = true; }
 
-/* ---------- Forms (Cloudflare Pages Function: /api/signup) ---------- */
+/* ---------- Forms: POST /api/signup (Cloudflare Pages Function) ---------- */
 [['heroForm', 'heroEmail', 'heroMsg', 'weekly'], ['weeklyForm', 'weeklyEmail', 'weeklyMsg', 'weekly'], ['ctaForm', 'ctaEmail', 'ctaMsg', 'weekly'], ['proForm', 'proEmail', 'proMsg', 'pro']].forEach(([f, i, m, kind]) => {
   const form = $('#' + f); if (!form) return;
   form.addEventListener('submit', e => {
@@ -942,7 +942,7 @@ if (P.length) {
       .finally(() => { btn.disabled = false; });
   });
 });
-$('#buildNote').textContent = `Data through ${dstr(DATA.latest)}, 2026.`;
+$('#buildNote').textContent = `Data through ${dstr(DATA.latest)}, ${String(DATA.latest).slice(0, 4)}.`;
 
 /* ---------- Menu ---------- */
 const mb = $('#menuBtn'), dr = $('#drawer');
