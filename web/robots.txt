@@ -1,11 +1,13 @@
-# BevAlc Intelligence - robots.txt
-# Allow all crawlers to index all pages
-
 User-agent: *
 Allow: /
+Disallow: /company/
+Disallow: /brand/
+Disallow: /cola/
+Disallow: /compare/
+Disallow: /best/
+Disallow: /locations/
+Disallow: /glossary/
+Disallow: /category/
+Disallow: /api/
 
-# Sitemap location
 Sitemap: https://bevalcintel.com/sitemap.xml
-
-# Crawl-delay for politeness (optional)
-Crawl-delay: 1
